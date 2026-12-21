@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daily.
 
-## Getting Started
+A personal planner with three pages:
 
-First, run the development server:
+- **To-Do**: tasks for each day, a month calendar that colours past days by how much got done, and carry-over of unfinished tasks.
+- **Notes**: notes organised in folders.
+- **Topics**: important topics for each subject, with a status and a ★ for important ones.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Built with Next.js, Tailwind CSS and Supabase (email sign-in and storage).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```
+   npm install
+   ```
+2. Create a Supabase project, open **SQL Editor**, and run [`supabase/schema.sql`](supabase/schema.sql).
+3. Copy `.env.local.example` to `.env.local` and fill in the project URL and the **publishable** (or anon) key.
+   Never use the `service_role` / secret key: this key is sent to the browser.
+4. Start the app:
+   ```
+   npm run dev
+   ```
+   and open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How data is stored
 
-## Learn More
+Each signed-in user has one row per kind of data (tasks, notes, folders, topics, subjects)
+in the `user_data` table. Row level security means a user can only read and change their own rows.
+A copy is also kept in the browser so pages open instantly; it is removed on sign-out.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub and import it in Vercel.
+2. Add the two environment variables from `.env.local` in **Project → Settings → Environment Variables**.
+3. In Supabase, open **Authentication → URL Configuration** and set **Site URL** to the Vercel URL.
+   Also add it under **Redirect URLs**, so sign-up confirmation emails link to the live site.

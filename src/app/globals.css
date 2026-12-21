@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/* Heading font: Agrave Pro. Uses the copy installed on the computer, or the file
+   at public/fonts/AgravePro.otf / .ttf. Falls back to Patrick Hand if neither exists. */
+@font-face {
+  font-family: "Agrave Pro";
+  src:
+    local("Agrave Pro"),
+    local("AgravePro-Regular"),
+    url("/fonts/AgravePro.otf") format("opentype"),
+    url("/fonts/AgravePro.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f1efe8;
+  --card: #fbfaf6;
+  --ink: #0f3b32; /* deep green */
+  --amber: #f6b52e;
+  --muted: #a3a6a0;
+  --line: #dedbd2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-amber: var(--amber);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-hand);
+  --font-display: "Agrave Pro", var(--font-hand), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Patrick Hand is a bit small for its size, so scale everything up slightly */
+html {
+  font-size: 17px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  /* faint grid bars, like graph paper */
+  background-image:
+    linear-gradient(to right, rgba(15, 59, 50, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 59, 50, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: var(--ink);
+  font-family: var(--font-hand), "Comic Sans MS", cursive;
+  /* only one weight exists: don't fake bold, which looks smudged */
+  font-synthesis-weight: none;
+}
+
+/* Big page headings: Agrave Pro, a little bolder.
+   A thin outline in the text's own colour thickens the letters without fake bold. */
+h1 {
+  font-family: var(--font-display);
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
 }
